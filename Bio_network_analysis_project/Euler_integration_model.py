@@ -11,16 +11,19 @@ M0 = 0.0     # starting concentration (nM)
 P0 = 100
 n = 5
 #time setup
-T = 500      # how long to simulate (minutes)
+T = 1000      # how long to simulate (minutes)
 dt = 0.1   # step size (minutes)
 N = int(T / dt)
 t = np.arange(N) * dt
+tau = 18.5
+d = int(round(tau / dt))
 M = np.zeros(N)
 P = np.zeros(N)
 M[0] = M0
 
 for i in range (N - 1):
-    M_rate = (alpha_m/(1+(P[i]/P0)**n)) - (mu_m * M[i])
+    P_d = P[i - d] if i >= d else 0.0
+    M_rate = (alpha_m/(1+(P_d/P0)**n)) - (mu_m * M[i])
     M[i + 1] = M[i] + (M_rate * dt)
     P_rate = (alpha_p * M[i]) - (mu_p * P[i])
     P[i + 1] = P[i] + (P_rate * dt)
