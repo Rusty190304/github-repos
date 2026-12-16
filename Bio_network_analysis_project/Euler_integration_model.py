@@ -8,31 +8,31 @@ mu_p = np.log(2)/22.2   # degradation rate protein
 alpha_p = 1.0
 alpha_m = 1.0
 M0 = 0.0     # starting concentration (nM)
-P0 = 100
-n = 5
+repression_threshold = 100
+hill_coeff = 5
 #time setup
-T = 1000      # how long to simulate (minutes)
+Total_time = 1000      # how long to simulate (minutes)
 dt = 0.1   # step size (minutes)
-N = int(T / dt)
-t = np.arange(N) * dt
+N_steps = int(Total_time / dt)
+t = np.arange(N_steps) * dt
 tau = 18.5
-d = int(round(tau / dt))
-M = np.zeros(N)
-P = np.zeros(N)
-M[0] = M0
+delay_steps = int(round(tau / dt))
+mRNA = np.zeros(N_steps)
+Protein = np.zeros(N_steps)
+mRNA[0] = M0
 
-for i in range (N - 1):
-    P_d = P[i - d] if i >= d else 0.0
-    M_rate = (alpha_m/(1+(P_d/P0)**n)) - (mu_m * M[i])
-    M[i + 1] = M[i] + (M_rate * dt)
-    P_rate = (alpha_p * M[i]) - (mu_p * P[i])
-    P[i + 1] = P[i] + (P_rate * dt)
-
-
+for i in range (N_steps - 1):
+    Protein_delayed = Protein[i - delay_steps] if i >= delay_steps else 0.0
+    mRNA_rate = (alpha_m/(1+(Protein_delayed/repression_threshold)**hill_coeff)) - (mu_m * mRNA[i])
+    mRNA[i + 1] = mRNA[i] + (mRNA_rate * dt)
+    Protein_rate = (alpha_p * mRNA[i]) - (mu_p * Protein[i])
+    Protein[i + 1] = Protein[i] + (Protein_rate * dt)
 
 
-plt.plot(t, M/M.max(), label="mRNA")
-plt.plot(t, P/P.max(), label = "Protein")
+
+
+plt.plot(t, mRNA/mRNA.max(), label="mRNA")
+plt.plot(t, Protein/Protein.max(), label = "Protein")
 plt.xlabel("Time (min)")
 plt.ylabel("Normalised Amount (a.u. )")
 plt.legend()
