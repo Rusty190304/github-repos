@@ -2,12 +2,12 @@ import numpy as np
 import matplotlib.pyplot as plt 
 
 #parameters
-mu_m = np.log(2)/24.1   #degradation rate mRNA
-mu_p = np.log(2)/22.2   # degradation rate protein
-alpha_p = 1.0
-alpha_m = 1.0
-repression_threshold = 100
-hill_coeff = 5
+mu_m = np.log(2)/24.1   #decay rate mRNA - half-life of 24.1 min (Hirata et al., 2002) 
+mu_p = np.log(2)/22.2   #decay rate of Protein - half-life of 22.2 min (Hirata et al., 2002)
+alpha_p = 1.0 #translation rate - equivalent to (Monk, 2003) rescaling
+alpha_m = 1.0 #transcription rate - equivalent to (Monk, 2003) rescaling
+repression_threshold = 100 # P0 (Monk, 2003)
+hill_coeff = 5 #n (Monk, 2003)
 
 def simulate(tau, dt, Total_time):
     N_steps = int(Total_time / dt)
@@ -25,8 +25,8 @@ def simulate(tau, dt, Total_time):
     return t, mRNA, Protein
 
 t1, mRNA1, Protein1 = simulate(tau = 0, dt = 0.1, Total_time = 1000)
-t2, mRNA2, Protein2 = simulate(tau = 18.5, dt = 0.1, Total_time = 1000)
-t3, mRNA3, Protein3 = simulate(tau = 18.5, dt = 0.05, Total_time = 1000)
+t2, mRNA2, Protein2 = simulate(tau = 18.5, dt = 0.1, Total_time = 1000) #tau = 18.5 min (Monk, 2003)
+t3, mRNA3, Protein3 = simulate(tau = 18.5, dt = 0.05, Total_time = 1000) #tau = 18.5 min (Monk, 2003)
 
 #Graph 1 = comparing proteins without delay
 plt.figure()
@@ -65,6 +65,3 @@ plt.ylabel("Hes1 protein (a.u. )")
 plt.xlabel("Time (min)")
 plt.legend()
 plt.show()
-
-
-
