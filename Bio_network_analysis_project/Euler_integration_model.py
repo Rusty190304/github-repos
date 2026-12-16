@@ -28,11 +28,34 @@ def simulate(tau, dt, Total_time):
 t1, mRNA1, Protein1 = simulate(tau = 0, dt = 0.1, Total_time = 1000)
 t2, mRNA2, Protein2 = simulate(tau = 18.5, dt = 0.1, Total_time = 1000)
 
+#comparing proteins without delay
+plt.figure()
+plt.plot(t1, mRNA1/mRNA1.max(), label="mRNA")
+plt.plot(t1, Protein1/Protein1.max(), label = "Protein")
+plt.ylabel("Normalised amount")
+plt.title("Comparing mRNA and protein levels without a delay")
+plt.xlabel("Time (min)")
+plt.legend()
+
+#comparing proteins with and without delay
+plt.figure()
 plt.plot(t1, Protein1, label = "No delay")
 plt.plot(t2, Protein2, label = "With delay")
-plt.xlabel("Time (min)")
-plt.ylabel("Hes1 protein (a.u. )")
 plt.title("Protein levels with and without a delay")
+plt.ylabel("Hes1 protein (a.u. )")
+plt.xlabel("Time (min)")
+plt.legend()
+
+
+#comparing protein and mRNA levels with a delay
+plt.figure()
+plt.plot(t2, mRNA2/mRNA2.max(), label="mRNA")
+plt.plot(t2, Protein2/Protein2.max(), label = "Protein")
+plt.ylabel("Normalised amount ")
+plt.title("Comparing mRNA and protein levels with a delay")
+plt.xlabel("Time (min)")
 plt.legend()
 plt.show()
+
+
 
