@@ -2,7 +2,6 @@ import numpy as np
 import matplotlib.pyplot as plt 
 
 #parameters
-
 mu_m = np.log(2)/24.1   #degradation rate mRNA
 mu_p = np.log(2)/22.2   # degradation rate protein
 alpha_p = 1.0
@@ -27,8 +26,9 @@ def simulate(tau, dt, Total_time):
 
 t1, mRNA1, Protein1 = simulate(tau = 0, dt = 0.1, Total_time = 1000)
 t2, mRNA2, Protein2 = simulate(tau = 18.5, dt = 0.1, Total_time = 1000)
+t3, mRNA3, Protein3 = simulate(tau = 18.5, dt = 0.05, Total_time = 1000)
 
-#comparing proteins without delay
+#Graph 1 = comparing proteins without delay
 plt.figure()
 plt.plot(t1, mRNA1/mRNA1.max(), label="mRNA")
 plt.plot(t1, Protein1/Protein1.max(), label = "Protein")
@@ -37,7 +37,7 @@ plt.title("Comparing mRNA and protein levels without a delay")
 plt.xlabel("Time (min)")
 plt.legend()
 
-#comparing proteins with and without delay
+#Graph 2 = comparing proteins with and without delay
 plt.figure()
 plt.plot(t1, Protein1, label = "No delay")
 plt.plot(t2, Protein2, label = "With delay")
@@ -47,12 +47,21 @@ plt.xlabel("Time (min)")
 plt.legend()
 
 
-#comparing protein and mRNA levels with a delay
+#Graph 3 = comparing protein and mRNA levels with a delay
 plt.figure()
 plt.plot(t2, mRNA2/mRNA2.max(), label="mRNA")
 plt.plot(t2, Protein2/Protein2.max(), label = "Protein")
 plt.ylabel("Normalised amount ")
 plt.title("Comparing mRNA and protein levels with a delay")
+plt.xlabel("Time (min)")
+plt.legend()
+
+#Graph 4 = comparing protein levels with dt=0.1 and 0.05
+plt.figure()
+plt.plot(t2, Protein2, label = "dt = 0.1 min")
+plt.plot(t3, Protein3, ("--"), label = "dt = 0.05 min")
+plt.title("Protein levels with dt=0.1 and 0.05")
+plt.ylabel("Hes1 protein (a.u. )")
 plt.xlabel("Time (min)")
 plt.legend()
 plt.show()
